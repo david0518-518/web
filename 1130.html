@@ -47,6 +47,7 @@
         function game_start(){
             if(game.playing)return;
             game.playing=true;
+            game.wins=0;
             game.nums.sort((a,b)=>(Math.random()-0.5));/*打亂陣列*/
 
             
@@ -62,7 +63,7 @@
                 cards.forEach((c,i)=>{
                 c.innerHTML=game.nums[i];
                 });
-                setTimeout((c,i)=>{
+                setTimeout(()=>{
                     cards.forEach((c)=>{
                         c.innerHTML="?";
                     });
