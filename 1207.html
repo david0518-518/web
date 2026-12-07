@@ -9,6 +9,7 @@
             height: 800px;
             background-image: url(grass.jpg);
             background-size: 200px;
+            position:relative;
         }
         @keyframes walk{
             0%{background-position-x: 0px;}
@@ -23,7 +24,7 @@
         }
     </style>
     <script>
-        let role={x:0,y:0,direct:{ArrowUp:0,ArrowDown:0,ArrowLeft:0,ArrowRight:0}};
+        let role={x:0,y:0,direct:{ArrowUp:0, ArrowDown:0, ArrowLeft:0, ArrowRight:0}};
         function move(){
             if(role.direct.ArrowUp){
                 role.y= Math.max(0 , role.y-1);
@@ -40,7 +41,7 @@
         }
         function mykeydown(ev){
             ev.preventDefault();
-            document.getElementById("role").style.webkitAnimationPlayState="running"
+            document.getElementById("role").style.animationPlayState="running";
             if(ev.key=="ArrowUp"){
                 role.direct.ArrowUp=1;
                 document.getElementById("role").style.backgroundPositionY="-216px";    
@@ -68,11 +69,11 @@
             }else if(ev.key=="ArrowRight"){
                 role.direct.ArrowRight=0;
             }
-            document.getElementById("role").style.webkitAnimationPlayState="paused"
+            document.getElementById("role").style.animationPlayState="paused"
         }
         setInterval(move,50);
         window.addEventListener("keydown",mykeydown);
-        window.addEventListener("keydown",mykeyup);    
+        window.addEventListener("keyup",mykeyup);    
         
         
 

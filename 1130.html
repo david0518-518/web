@@ -53,13 +53,13 @@
             
             let cards=Array.from(document.getElementsByClassName("card"));
             let tid=setInterval(()=>{
-                    cards.forEach((c)=>{
-                c.innerHTML=getRandom(1,6);
+                cards.forEach((c)=>{
+                    c.innerHTML=getRandom(1,6);
                 });
             },100);
             
             setTimeout(()=>{
-                clearInterval(tid)
+                clearInterval(tid);
                 cards.forEach((c,i)=>{
                 c.innerHTML=game.nums[i];
                 });
@@ -79,7 +79,7 @@
             if(game.turn[1]>=0) return;
             let me=event.target;
             let cards=Array.from(document.getElementsByClassName("card"));
-            let idx=cards.findIndex((c)=>{c==me;});
+            let idx=cards.findIndex((c)=>(c==me));//card.indexOf(me);
             
             cards[idx].innerHTML=game.nums[idx];
             if(game.turn[0]==-1){
@@ -97,7 +97,7 @@
                         cards[game.turn[1]].innerHTML="?";
                         game.turn[0]=-1;
                         game.turn[1]=-1;
-                    },2000);
+                    },1000);
                 }
             }
         }
